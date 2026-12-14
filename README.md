@@ -26,9 +26,13 @@ Desarrolladora Full-Stack radicada en Buenos Aires, Argentina, egresada de **Int
   </picture>
 </p>
 
-- **Lenguajes y frontend:** `SQL` · `Zustand` · `Phaser 3`
-- **Backend, datos e IA:** `Swagger / OpenAPI` · `JWT` · `pgvector` · `BullMQ` · `Google Gemini`
-- **Testing y deploy:** `Playwright` · `Render`
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/tech-extra-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/tech-extra-light.svg" />
+    <img src="assets/tech-extra-light.svg" alt="Tecnologías complementarias: SQL, Zustand, Phaser 3, Swagger / OpenAPI, JWT, pgvector, BullMQ, Google Gemini, Playwright y Render" width="554" height="48" />
+  </picture>
+</p>
 
 ---
 
