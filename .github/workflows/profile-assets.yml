@@ -39,8 +39,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake-light.svg?color_snake=%234A6658&color_dots=%23EEF2F0,%23D3DFD8,%23A3BDB0,%23709482,%234A6658
-            dist/github-snake-dark.svg?color_snake=%238FAEA0&color_dots=%23161B22,%2326362F,%233F5B4E,%23648777,%238FAEA0
+            dist/github-snake-light.svg?color_snake=%23922D60&color_dots=%23F8EBF0,%23F4DCE5,%23D58AA8,%23C34F7D,%23922D60
+            dist/github-snake-dark.svg?color_snake=%23F4DCE6&color_dots=%23211820,%2335232F,%236E2A4D,%23922D60,%23C34F7D
 
       - name: Generate GitHub Stats and Top Languages SVGs
         env:

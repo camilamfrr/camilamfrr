@@ -9,20 +9,26 @@ const MAX_LANGUAGES = 6;
 
 const THEMES = {
   light: {
-    accent: '#4A6658',
-    primary: '#1F2933',
-    secondary: '#52606D',
-    border: '#D8E0DC',
-    track: '#E6ECE9',
-    ramp: ['#4A6658', '#6B8A7A', '#8FAEA0', '#7B8794', '#9AA5B1', '#CBD2D9'],
+    bg: '#FFF5F7',
+    accent: '#922D60',
+    vibrant: '#C34F7D',
+    mid: '#D58AA8',
+    primary: '#2B1B24',
+    secondary: '#6B4C5B',
+    border: '#F4DCE5',
+    track: '#F4DCE5',
+    ramp: ['#922D60', '#C34F7D', '#D58AA8', '#E4A8C0', '#9E768A', '#D9C2CE'],
   },
   dark: {
-    accent: '#8FAEA0',
-    primary: '#E6EDF3',
-    secondary: '#9AA6B2',
-    border: '#2D363B',
-    track: '#222B28',
-    ramp: ['#8FAEA0', '#6E9181', '#537365', '#7D8996', '#5A6572', '#3D4650'],
+    bg: '#211820',
+    accent: '#D58AA8',
+    vibrant: '#E26D9A',
+    mid: '#C34F7D',
+    primary: '#F4DCE6',
+    secondary: '#C5A3B4',
+    border: '#4E3345',
+    track: '#35232F',
+    ramp: ['#E26D9A', '#D58AA8', '#C34F7D', '#922D60', '#A87C94', '#6E4C5F'],
   },
 };
 
@@ -289,12 +295,29 @@ function loadFixtureMetrics(fixturePath) {
 /**
  * Builds the shared SVG header frame for editorial profile cards.
  */
-function renderCardShell({ title, subtitle, ariaLabel, theme, body }) {
+function renderCardShell({ title, subtitle, ariaLabel, theme, idSuffix, body }) {
+  const clipId = `card-clip-${idSuffix}`;
+  const gradId = `card-accent-${idSuffix}`;
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}" role="img" aria-label="${escapeXml(ariaLabel)}">`,
     `  <title>${escapeXml(ariaLabel)}</title>`,
-    `  <rect x="0.5" y="0.5" width="${CARD_WIDTH - 1}" height="${CARD_HEIGHT - 1}" rx="10" fill="none" stroke="${theme.border}" stroke-width="1"/>`,
-    `  <text x="24" y="32" fill="${theme.accent}" font-family="${SANS_FONT}" font-size="11" font-weight="600" letter-spacing="1.4">${escapeXml(title)}</text>`,
+    `  <defs>`,
+    `    <clipPath id="${clipId}">`,
+    `      <rect x="0.5" y="0.5" width="${CARD_WIDTH - 1}" height="${CARD_HEIGHT - 1}" rx="12"/>`,
+    `    </clipPath>`,
+    `    <linearGradient id="${gradId}" x1="0" y1="0" x2="${CARD_WIDTH}" y2="0" gradientUnits="userSpaceOnUse">`,
+    `      <stop offset="0%" stop-color="#922D60"/>`,
+    `      <stop offset="55%" stop-color="${theme.vibrant}"/>`,
+    `      <stop offset="100%" stop-color="${theme.mid}"/>`,
+    `    </linearGradient>`,
+    `  </defs>`,
+    `  <g clip-path="url(#${clipId})">`,
+    `    <rect x="0" y="0" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" fill="${theme.bg}"/>`,
+    `    <rect x="0" y="0" width="${CARD_WIDTH}" height="3.5" fill="url(#${gradId})"/>`,
+    `  </g>`,
+    `  <rect x="0.5" y="0.5" width="${CARD_WIDTH - 1}" height="${CARD_HEIGHT - 1}" rx="12" fill="none" stroke="${theme.border}" stroke-width="1"/>`,
+    `  <circle cx="28" cy="28" r="3" fill="${theme.vibrant}"/>`,
+    `  <text x="38" y="32" fill="${theme.accent}" font-family="${SANS_FONT}" font-size="11" font-weight="600" letter-spacing="1.4">${escapeXml(title)}</text>`,
     `  <text x="${CARD_WIDTH - 24}" y="32" text-anchor="end" fill="${theme.secondary}" font-family="${SANS_FONT}" font-size="10.5">${escapeXml(subtitle)}</text>`,
     `  <line x1="24" y1="46" x2="${CARD_WIDTH - 24}" y2="46" stroke="${theme.border}" stroke-width="1"/>`,
     body,
@@ -333,6 +356,7 @@ function renderStatsSvg(metrics, themeName) {
     subtitle: 'Repositorios públicos',
     ariaLabel: `Estadísticas de GitHub de ${metrics.publicRepos} repositorios públicos`,
     theme,
+    idSuffix: `stats-${themeName}`,
     body: rowsSvg,
   });
 }
@@ -358,6 +382,7 @@ function renderLanguagesSvg(metrics, themeName) {
       subtitle: 'Repositorios públicos',
       ariaLabel: 'Lenguajes más usados en repositorios públicos',
       theme,
+      idSuffix: `langs-empty-${themeName}`,
       body: emptyBody,
     });
   }
@@ -419,6 +444,7 @@ function renderLanguagesSvg(metrics, themeName) {
     subtitle: 'Repositorios públicos',
     ariaLabel: 'Lenguajes más usados en repositorios públicos',
     theme,
+    idSuffix: `langs-${themeName}`,
     body,
   });
 }

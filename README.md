@@ -1,24 +1,42 @@
-# Camila Ferro
-
-**Full-Stack Developer · TypeScript · Next.js · NestJS · PostgreSQL**
-
-[LinkedIn](https://www.linkedin.com/in/camila-m-ferro/) · [camilaferro2013@gmail.com](mailto:camilaferro2013@gmail.com) · [GitHub](https://github.com/camilamfrr)
-
-<p>
+<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&amp;weight=400&amp;size=15&amp;duration=3500&amp;pause=1400&amp;color=8FAEA0&amp;background=00000000&amp;vCenter=true&amp;width=680&amp;height=32&amp;lines=APIs+REST+seguras+con+NestJS%2C+TypeScript+y+PostgreSQL.;Aplicaciones+web+modernas+con+Next.js+y+foco+en+accesibilidad.;Soluciones+aplicadas+con+IA+(RAG)%2C+testing+automatizado+y+Docker." />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&amp;weight=400&amp;size=15&amp;duration=3500&amp;pause=1400&amp;color=4A6658&amp;background=00000000&amp;vCenter=true&amp;width=680&amp;height=32&amp;lines=APIs+REST+seguras+con+NestJS%2C+TypeScript+y+PostgreSQL.;Aplicaciones+web+modernas+con+Next.js+y+foco+en+accesibilidad.;Soluciones+aplicadas+con+IA+(RAG)%2C+testing+automatizado+y+Docker." />
-    <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&amp;weight=400&amp;size=15&amp;duration=3500&amp;pause=1400&amp;color=4A6658&amp;background=00000000&amp;vCenter=true&amp;width=680&amp;height=32&amp;lines=APIs+REST+seguras+con+NestJS%2C+TypeScript+y+PostgreSQL.;Aplicaciones+web+modernas+con+Next.js+y+foco+en+accesibilidad.;Soluciones+aplicadas+con+IA+(RAG)%2C+testing+automatizado+y+Docker." alt="APIs REST seguras con NestJS, TypeScript y PostgreSQL; Aplicaciones web modernas con Next.js y foco en accesibilidad; Soluciones aplicadas con IA (RAG), testing automatizado y Docker." />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg" />
+    <img src="assets/hero-light.svg" alt="Camila Ferro — Full-Stack Developer" width="880" />
   </picture>
 </p>
 
-Desarrolladora Full-Stack radicada en Buenos Aires, Argentina, egresada de **IntegrarTEC 2026**. Me especializo en el desarrollo de APIs REST robustas, aplicaciones web modernas con TypeScript y soluciones potenciadas con IA (`RAG`), con foco en seguridad (`JWT`/`RBAC`), arquitectura limpia, accesibilidad web, testing automatizado y entornos Dockerizados.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&amp;weight=500&amp;size=15&amp;duration=3500&amp;pause=1400&amp;color=D58AA8&amp;background=00000000&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=34&amp;lines=APIs+REST+seguras+con+NestJS%2C+TypeScript+y+PostgreSQL.;Aplicaciones+web+modernas+con+Next.js+y+foco+en+accesibilidad.;Soluciones+aplicadas+con+IA+(RAG)%2C+testing+automatizado+y+Docker." />
+    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&amp;weight=500&amp;size=15&amp;duration=3500&amp;pause=1400&amp;color=922D60&amp;background=00000000&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=34&amp;lines=APIs+REST+seguras+con+NestJS%2C+TypeScript+y+PostgreSQL.;Aplicaciones+web+modernas+con+Next.js+y+foco+en+accesibilidad.;Soluciones+aplicadas+con+IA+(RAG)%2C+testing+automatizado+y+Docker." />
+    <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&amp;weight=500&amp;size=15&amp;duration=3500&amp;pause=1400&amp;color=922D60&amp;background=00000000&amp;center=true&amp;vCenter=true&amp;width=700&amp;height=34&amp;lines=APIs+REST+seguras+con+NestJS%2C+TypeScript+y+PostgreSQL.;Aplicaciones+web+modernas+con+Next.js+y+foco+en+accesibilidad.;Soluciones+aplicadas+con+IA+(RAG)%2C+testing+automatizado+y+Docker." alt="APIs REST seguras con NestJS, TypeScript y PostgreSQL; Aplicaciones web modernas con Next.js y foco en accesibilidad; Soluciones aplicadas con IA (RAG), testing automatizado y Docker." />
+  </picture>
+</p>
 
----
+<p align="center">
+  <a href="https://www.linkedin.com/in/camila-m-ferro/"><strong>LinkedIn</strong></a>
+  &nbsp;·&nbsp;
+  <a href="mailto:camilaferro2013@gmail.com"><strong>camilaferro2013@gmail.com</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/camilamfrr"><strong>GitHub</strong></a>
+</p>
 
-## Tecnologías
+<br />
 
-<p>
+> **Sobre mí** — Desarrolladora Full-Stack radicada en Buenos Aires, Argentina, egresada de **IntegrarTEC 2026**. Me especializo en el desarrollo de APIs REST robustas, aplicaciones web modernas con TypeScript y soluciones potenciadas con IA (`RAG`), con foco en seguridad (`JWT`/`RBAC`), arquitectura limpia, accesibilidad web, testing automatizado y entornos Dockerizados.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
+    <img src="assets/divider-light.svg" alt="" width="880" />
+  </picture>
+</p>
+
+## ✦ Tecnologías
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,html,css,nextjs,react,tailwind,nestjs,nodejs,prisma,postgres,redis,vitest,jest,docker,githubactions,git,pnpm,vercel&amp;perline=10&amp;theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,html,css,nextjs,react,tailwind,nestjs,nodejs,prisma,postgres,redis,vitest,jest,docker,githubactions,git,pnpm,vercel&amp;perline=10&amp;theme=light" />
@@ -26,7 +44,7 @@ Desarrolladora Full-Stack radicada en Buenos Aires, Argentina, egresada de **Int
   </picture>
 </p>
 
-<p>
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/tech-extra-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/tech-extra-light.svg" />
@@ -34,11 +52,17 @@ Desarrolladora Full-Stack radicada en Buenos Aires, Argentina, egresada de **Int
   </picture>
 </p>
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
+    <img src="assets/divider-light.svg" alt="" width="880" />
+  </picture>
+</p>
 
-## Proyectos destacados
+## ✦ Proyectos destacados
 
-### PispIAr — Plataforma de Manuales de Operaciones con IA (RAG)
+### `01` · PispIAr — Plataforma de Manuales de Operaciones con IA (RAG)
 
 [Repositorio principal](https://github.com/guillermina-gatti/manual-operaciones) · [Fork personal](https://github.com/camilamfrr/pispIAr)
 
@@ -47,7 +71,9 @@ Plataforma interactiva de manuales operativos con asistente de IA (`RAG`) que re
 - **Mi aporte:** Co-responsable de **Autenticación, Usuarios y CI** — tokens JWT de corta duración con refresh tokens rotativos, control de acceso basado en roles (`ADMIN`, `SUPERVISOR`, `EMPLOYEE`) segmentado por área, rate limiting en login y pipeline de integración continua en GitHub Actions.
 - **Stack:** `Next.js 16` · `React 19` · `NestJS 12` · `TypeScript` · `PostgreSQL 16 (pgvector)` · `Prisma 7` · `Redis` · `BullMQ` · `Google Gemini` · `Tailwind CSS 4` · `Docker` · `GitHub Actions`
 
-### GymTrack API — API REST de Rutinas y Progreso de Entrenamiento *(Proyecto individual)*
+---
+
+### `02` · GymTrack API — API REST de Rutinas y Progreso de Entrenamiento *(Proyecto individual)*
 
 [Repositorio](https://github.com/camilamfrr/GymTrack) · [API desplegada](https://gymtrack-api-o597.onrender.com/api) · [Swagger Docs](https://gymtrack-api-o597.onrender.com/api/docs)
 
@@ -56,7 +82,9 @@ API REST *production-ready* para gestionar ejercicios, rutinas, entrenamientos r
 - **Destacados técnicos:** Autenticación completa con JWT + Passport (`register`, `login`, `refresh`, `logout`, `bcrypt`), guard global y control de ownership en servicios, validación con `class-validator`, hardening con Helmet, CORS y `@nestjs/throttler`, documentación interactiva OpenAPI/Swagger, tests unitarios y E2E con Vitest y build multi-stage en Docker.
 - **Stack:** `NestJS 12` · `TypeScript` · `PostgreSQL 16` · `Prisma` · `JWT / Passport` · `Swagger` · `Vitest` · `Docker`
 
-### SmartFlash — Aplicación Web de Flashcards de Estudio *(Proyecto colaborativo)*
+---
+
+### `03` · SmartFlash — Aplicación Web de Flashcards de Estudio *(Proyecto colaborativo)*
 
 [Repositorio](https://github.com/FranciscoDevelopment/Flashcards-G7) · [Demo en vivo](https://flashcards-g7.vercel.app/)
 
@@ -65,7 +93,9 @@ Aplicación de estudio con gestión de tarjetas, filtrado por temas, modo repaso
 - **Mi aporte:** **Accesibilidad y Semántica HTML** (`fix/accessibility-semantics`) — corrección de la jerarquía de encabezados (`<h1>` único y consistente por vista) y mejora de la estructura semántica para lectores de pantalla.
 - **Stack:** `Next.js 16 (App Router)` · `React 19` · `TypeScript` · `Tailwind CSS` · `Zustand`
 
-### CHUNKERO — The Fae Delivery Quest *(Proyecto individual — Hackathon 2026)*
+---
+
+### `04` · CHUNKERO — The Fae Delivery Quest *(Proyecto individual — Hackathon 2026)*
 
 [Repositorio](https://github.com/camilamfrr/hackaton-integrar-2026) · [Demo jugable](https://hackaton-integrar-2026.vercel.app/)
 
@@ -74,20 +104,50 @@ Videojuego 2D pixel art *top-down* creado para la Hackathon 2026 (*La Feria de S
 - **Destacados técnicos:** Arquitectura modular en ES Modules con Phaser 3, sprites procedurales, estado persistente entre escenas, accesibilidad con `prefers-reduced-motion` y generador de comprobantes en PDF 1.4 puro sin dependencias externas.
 - **Stack:** `JavaScript (ES Modules)` · `Phaser 3` · `HTML5` · `CSS3`
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
+    <img src="assets/divider-light.svg" alt="" width="880" />
+  </picture>
+</p>
 
-## Enfoque de trabajo
+## ✦ Enfoque de trabajo
 
-- **Seguridad y arquitectura backend:** Diseño de APIs con autenticación JWT + refresh tokens rotativos, control de acceso por roles (RBAC), rate limiting y documentación contractual con Swagger/OpenAPI.
-- **Calidad y entregas confiables:** Cobertura con tests unitarios y E2E (Vitest, Jest, Playwright), pipelines de integración continua en GitHub Actions y contenedores reproducibles con Docker.
-- **Producto y accesibilidad:** Atención al detalle en experiencia de usuario, HTML semántico, soporte para lectores de pantalla y preferencias del sistema como `prefers-reduced-motion`.
-- **IA aplicada a problemas reales:** Implementación de arquitecturas RAG con embeddings y `pgvector` junto con flujos de desarrollo asistidos por IA.
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <strong><code>01</code> · Seguridad y arquitectura backend</strong><br /><br />
+      Diseño de APIs con autenticación JWT + refresh tokens rotativos, control de acceso por roles (RBAC), rate limiting y documentación contractual con Swagger/OpenAPI.
+    </td>
+    <td width="50%" valign="top">
+      <strong><code>02</code> · Calidad y entregas confiables</strong><br /><br />
+      Cobertura con tests unitarios y E2E (Vitest, Jest, Playwright), pipelines de integración continua en GitHub Actions y contenedores reproducibles con Docker.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong><code>03</code> · Producto y accesibilidad</strong><br /><br />
+      Atención al detalle en experiencia de usuario, HTML semántico, soporte para lectores de pantalla y preferencias del sistema como <code>prefers-reduced-motion</code>.
+    </td>
+    <td width="50%" valign="top">
+      <strong><code>04</code> · IA aplicada a problemas reales</strong><br /><br />
+      Implementación de arquitecturas RAG con embeddings y <code>pgvector</code> junto con flujos de desarrollo asistidos por IA.
+    </td>
+  </tr>
+</table>
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
+    <img src="assets/divider-light.svg" alt="" width="880" />
+  </picture>
+</p>
 
-## Estadísticas y lenguajes
+## ✦ Estadísticas y lenguajes
 
-<p>
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/camilamfrr/camilamfrr/output/github-stats-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/camilamfrr/camilamfrr/output/github-stats-light.svg" />
@@ -100,11 +160,17 @@ Videojuego 2D pixel art *top-down* creado para la Hackathon 2026 (*La Feria de S
   </picture>
 </p>
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
+    <img src="assets/divider-light.svg" alt="" width="880" />
+  </picture>
+</p>
 
-## Actividad de contribuciones
+## ✦ Actividad de contribuciones
 
-<p>
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/camilamfrr/camilamfrr/output/github-snake-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/camilamfrr/camilamfrr/output/github-snake-light.svg" />
@@ -112,8 +178,21 @@ Videojuego 2D pixel art *top-down* creado para la Hackathon 2026 (*La Feria de S
   </picture>
 </p>
 
----
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/divider-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/divider-light.svg" />
+    <img src="assets/divider-light.svg" alt="" width="880" />
+  </picture>
+</p>
 
-## Contacto
+## ✦ Contacto
 
-Abierta a oportunidades como **Full-Stack Developer** o **Backend Developer** — [LinkedIn](https://www.linkedin.com/in/camila-m-ferro/) · [camilaferro2013@gmail.com](mailto:camilaferro2013@gmail.com)
+<p align="center">
+  Abierta a oportunidades como <strong>Full-Stack Developer</strong> o <strong>Backend Developer</strong>.<br />
+  <a href="https://www.linkedin.com/in/camila-m-ferro/"><strong>LinkedIn</strong></a>
+  &nbsp;·&nbsp;
+  <a href="mailto:camilaferro2013@gmail.com"><strong>camilaferro2013@gmail.com</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/camilamfrr"><strong>GitHub</strong></a>
+</p>

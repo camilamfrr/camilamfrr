@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="16" viewBox="0 0 880 16" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="div-dark" x1="0" y1="8" x2="880" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#211820" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#4E3345" stop-opacity="1"/>
+      <stop offset="50%" stop-color="#D58AA8" stop-opacity="0.9"/>
+      <stop offset="78%" stop-color="#4E3345" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#211820" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="7.5" width="880" height="1" fill="url(#div-dark)"/>
+  <polygon points="440,3.5 444.5,8 440,12.5 435.5,8" fill="#D58AA8"/>
+</svg>

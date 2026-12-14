@@ -19,7 +19,7 @@
 
   <!-- 2. Zustand -->
   <g transform="translate(300, 0)">
-    <rect width="256" height="256" rx="60" fill="#F4F2ED"/>
+    <rect width="256" height="256" rx="60" fill="#FAF0F4"/>
     <circle cx="72" cy="78" r="24" fill="#8B5E3C"/>
     <circle cx="184" cy="78" r="24" fill="#8B5E3C"/>
     <circle cx="72" cy="78" r="12" fill="#D4A373"/>
@@ -52,7 +52,7 @@
 
   <!-- 5. JWT -->
   <g transform="translate(1200, 0)">
-    <rect width="256" height="256" rx="60" fill="#F4F2ED"/>
+    <rect width="256" height="256" rx="60" fill="#FAF0F4"/>
     <g stroke-width="16" stroke-linecap="round">
       <line x1="128" y1="44" x2="128" y2="104" stroke="#111827"/>
       <line x1="128" y1="152" x2="128" y2="212" stroke="#111827"/>
@@ -69,13 +69,13 @@
 
   <!-- 6. pgvector -->
   <g transform="translate(1500, 0)">
-    <rect width="256" height="256" rx="60" fill="#F4F2ED"/>
+    <rect width="256" height="256" rx="60" fill="#FAF0F4"/>
     <line x1="74" y1="184" x2="188" y2="70" stroke="#4169E1" stroke-width="12" stroke-linecap="round"/>
-    <line x1="74" y1="184" x2="190" y2="162" stroke="#4A6658" stroke-width="12" stroke-linecap="round"/>
+    <line x1="74" y1="184" x2="190" y2="162" stroke="#C34F7D" stroke-width="12" stroke-linecap="round"/>
     <line x1="74" y1="184" x2="96" y2="68" stroke="#60A5FA" stroke-width="12" stroke-linecap="round"/>
     <circle cx="74" cy="184" r="16" fill="#1F2933"/>
     <circle cx="188" cy="70" r="15" fill="#4169E1"/>
-    <circle cx="190" cy="162" r="15" fill="#4A6658"/>
+    <circle cx="190" cy="162" r="15" fill="#C34F7D"/>
     <circle cx="96" cy="68" r="15" fill="#60A5FA"/>
   </g>
 
@@ -90,13 +90,13 @@
 
   <!-- 8. Google Gemini -->
   <g transform="translate(2100, 0)">
-    <rect width="256" height="256" rx="60" fill="#F4F2ED"/>
+    <rect width="256" height="256" rx="60" fill="#FAF0F4"/>
     <path d="M128 42 C134 94 162 122 214 128 C162 134 134 162 128 214 C122 162 94 134 42 128 C94 122 122 94 128 42 Z" fill="url(#gemini-grad-light)"/>
   </g>
 
   <!-- 9. Playwright -->
   <g transform="translate(2400, 0)">
-    <rect width="256" height="256" rx="60" fill="#F4F2ED"/>
+    <rect width="256" height="256" rx="60" fill="#FAF0F4"/>
     <path d="M52 72 L134 54 L126 138 C122 168 98 184 74 176 C52 168 46 142 48 112 Z" fill="#E2574C"/>
     <circle cx="76" cy="108" r="8" fill="#FFFFFF"/>
     <circle cx="106" cy="102" r="8" fill="#FFFFFF"/>
@@ -109,8 +109,8 @@
 
   <!-- 10. Render -->
   <g transform="translate(2700, 0)">
-    <rect width="256" height="256" rx="60" fill="#F4F2ED"/>
+    <rect width="256" height="256" rx="60" fill="#FAF0F4"/>
     <path d="M128 54 A54 54 0 1 1 74 108 V202 H128 V148 H158 A54 54 0 0 0 128 54 Z" fill="#111827"/>
-    <circle cx="164" cy="108" r="22" fill="#F4F2ED"/>
+    <circle cx="164" cy="108" r="22" fill="#FAF0F4"/>
   </g>
 </svg>
