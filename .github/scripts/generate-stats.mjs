@@ -1,0 +1,462 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import process from 'node:process';
+
+const GRAPHQL_ENDPOINT = 'https://api.github.com/graphql';
+const CARD_WIDTH = 420;
+const CARD_HEIGHT = 196;
+const MAX_LANGUAGES = 6;
+
+const THEMES = {
+  light: {
+    accent: '#4A6658',
+    primary: '#1F2933',
+    secondary: '#52606D',
+    border: '#D8E0DC',
+    track: '#E6ECE9',
+    ramp: ['#4A6658', '#6B8A7A', '#8FAEA0', '#7B8794', '#9AA5B1', '#CBD2D9'],
+  },
+  dark: {
+    accent: '#8FAEA0',
+    primary: '#E6EDF3',
+    secondary: '#9AA6B2',
+    border: '#2D363B',
+    track: '#222B28',
+    ramp: ['#8FAEA0', '#6E9181', '#537365', '#7D8996', '#5A6572', '#3D4650'],
+  },
+};
+
+const SANS_FONT =
+  "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
+const MONO_FONT =
+  "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace";
+
+const INITIAL_QUERY = `
+  query ProfileSummary($username: String!, $cursor: String) {
+    user(login: $username) {
+      contributionsCollection {
+        totalCommitContributions
+        contributionCalendar {
+          totalContributions
+        }
+      }
+      pullRequests(states: [OPEN, MERGED, CLOSED]) {
+        totalCount
+      }
+      repositories(
+        first: 100
+        after: $cursor
+        ownerAffiliations: OWNER
+        isFork: false
+        privacy: PUBLIC
+      ) {
+        totalCount
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          stargazerCount
+          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            edges {
+              size
+              node {
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+const REPOS_PAGE_QUERY = `
+  query PublicRepositoriesPage($username: String!, $cursor: String) {
+    user(login: $username) {
+      repositories(
+        first: 100
+        after: $cursor
+        ownerAffiliations: OWNER
+        isFork: false
+        privacy: PUBLIC
+      ) {
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          stargazerCount
+          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            edges {
+              size
+              node {
+                name
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+/**
+ * Escapes XML special characters for safe SVG text/attribute interpolation.
+ */
+function escapeXml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+/**
+ * Formats integer metrics cleanly for Spanish editorial display.
+ */
+function formatNumber(value) {
+  return new Intl.NumberFormat('es-AR').format(Number(value) || 0);
+}
+
+/**
+ * Formats a percentage share cleanly without unnecessary trailing zeros.
+ */
+function formatPercent(value) {
+  const rounded = Math.round(value * 10) / 10;
+  return `${rounded.toFixed(1)}%`;
+}
+
+/**
+ * Parses CLI flags without external dependencies.
+ */
+function parseArgs(argv) {
+  let fixturePath = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    if (argv[i] === '--fixture') {
+      const next = argv[i + 1];
+      if (!next) {
+        throw new Error('Missing file path after --fixture');
+      }
+      fixturePath = next;
+      i += 1;
+    }
+  }
+  return { fixturePath };
+}
+
+/**
+ * Executes a GitHub GraphQL query without logging sensitive credentials.
+ */
+async function fetchGraphQL(query, variables, token) {
+  const response = await fetch(GRAPHQL_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'camilamfrr-profile-assets',
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+
+  if (!response.ok) {
+    throw new Error(`GitHub GraphQL HTTP error: ${response.status} ${response.statusText}`);
+  }
+
+  const payload = await response.json();
+  if (Array.isArray(payload.errors) && payload.errors.length > 0) {
+    const messages = payload.errors.map((err) => err.message || 'Unknown GraphQL error');
+    throw new Error(`GitHub GraphQL API error: ${messages.join('; ')}`);
+  }
+
+  return payload.data;
+}
+
+/**
+ * Fetches and aggregates public owned non-fork repository statistics from GitHub.
+ */
+async function collectGitHubMetrics(username, token) {
+  const firstData = await fetchGraphQL(INITIAL_QUERY, { username, cursor: null }, token);
+  const user = firstData?.user;
+  if (!user) {
+    throw new Error(`GitHub user "${username}" was not found or is inaccessible.`);
+  }
+
+  const contributionsLastYear =
+    user.contributionsCollection?.contributionCalendar?.totalContributions ?? 0;
+  const commitsLastYear = user.contributionsCollection?.totalCommitContributions ?? 0;
+  const pullRequests = user.pullRequests?.totalCount ?? 0;
+  const publicRepos = user.repositories?.totalCount ?? 0;
+
+  let totalStars = 0;
+  const languageBytes = new Map();
+
+  const absorbNodes = (nodes = []) => {
+    for (const repo of nodes) {
+      if (!repo) continue;
+      totalStars += repo.stargazerCount ?? 0;
+      const edges = repo.languages?.edges ?? [];
+      for (const edge of edges) {
+        const name = edge?.node?.name;
+        const size = edge?.size ?? 0;
+        if (!name || size <= 0) continue;
+        languageBytes.set(name, (languageBytes.get(name) ?? 0) + size);
+      }
+    }
+  };
+
+  absorbNodes(user.repositories?.nodes);
+  let pageInfo = user.repositories?.pageInfo;
+
+  while (pageInfo?.hasNextPage && pageInfo.endCursor) {
+    const pageData = await fetchGraphQL(
+      REPOS_PAGE_QUERY,
+      { username, cursor: pageInfo.endCursor },
+      token
+    );
+    const repoPage = pageData?.user?.repositories;
+    absorbNodes(repoPage?.nodes);
+    pageInfo = repoPage?.pageInfo;
+  }
+
+  return normalizeMetrics({
+    contributionsLastYear,
+    commitsLastYear,
+    pullRequests,
+    publicRepos,
+    totalStars,
+    languageBytes,
+  });
+}
+
+/**
+ * Normalizes raw metric counts and computes top language percentages.
+ */
+function normalizeMetrics({
+  contributionsLastYear,
+  commitsLastYear,
+  pullRequests,
+  publicRepos,
+  totalStars,
+  languageBytes,
+}) {
+  const entries = Array.from(languageBytes.entries()).sort((a, b) => b[1] - a[1]);
+  const totalBytes = entries.reduce((acc, [, size]) => acc + size, 0);
+
+  const languages =
+    totalBytes > 0
+      ? entries.slice(0, MAX_LANGUAGES).map(([name, bytes]) => ({
+          name,
+          bytes,
+          percent: (bytes / totalBytes) * 100,
+        }))
+      : [];
+
+  return {
+    contributionsLastYear,
+    commitsLastYear,
+    pullRequests,
+    publicRepos,
+    totalStars,
+    languages,
+  };
+}
+
+/**
+ * Loads metrics from a local JSON fixture for offline validation.
+ */
+function loadFixtureMetrics(fixturePath) {
+  const raw = JSON.parse(readFileSync(fixturePath, 'utf8'));
+  const languageBytes = new Map();
+  if (Array.isArray(raw.languages)) {
+    for (const item of raw.languages) {
+      if (item?.name && item?.bytes > 0) {
+        languageBytes.set(item.name, item.bytes);
+      }
+    }
+  }
+  return normalizeMetrics({
+    contributionsLastYear: raw.contributionsLastYear ?? 0,
+    commitsLastYear: raw.commitsLastYear ?? 0,
+    pullRequests: raw.pullRequests ?? 0,
+    publicRepos: raw.publicRepos ?? 0,
+    totalStars: raw.totalStars ?? 0,
+    languageBytes,
+  });
+}
+
+/**
+ * Builds the shared SVG header frame for editorial profile cards.
+ */
+function renderCardShell({ title, subtitle, ariaLabel, theme, body }) {
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_WIDTH}" height="${CARD_HEIGHT}" viewBox="0 0 ${CARD_WIDTH} ${CARD_HEIGHT}" role="img" aria-label="${escapeXml(ariaLabel)}">`,
+    `  <title>${escapeXml(ariaLabel)}</title>`,
+    `  <rect x="0.5" y="0.5" width="${CARD_WIDTH - 1}" height="${CARD_HEIGHT - 1}" rx="10" fill="none" stroke="${theme.border}" stroke-width="1"/>`,
+    `  <text x="24" y="32" fill="${theme.accent}" font-family="${SANS_FONT}" font-size="11" font-weight="600" letter-spacing="1.4">${escapeXml(title)}</text>`,
+    `  <text x="${CARD_WIDTH - 24}" y="32" text-anchor="end" fill="${theme.secondary}" font-family="${SANS_FONT}" font-size="10.5">${escapeXml(subtitle)}</text>`,
+    `  <line x1="24" y1="46" x2="${CARD_WIDTH - 24}" y2="46" stroke="${theme.border}" stroke-width="1"/>`,
+    body,
+    `</svg>`,
+    '',
+  ].join('\n');
+}
+
+/**
+ * Renders the GitHub general statistics SVG card for a given theme.
+ */
+function renderStatsSvg(metrics, themeName) {
+  const theme = THEMES[themeName];
+  const rows = [
+    ['Contribuciones (12m)', formatNumber(metrics.contributionsLastYear)],
+    ['Commits (12m)', formatNumber(metrics.commitsLastYear)],
+    ['Pull Requests', formatNumber(metrics.pullRequests)],
+    ['Repositorios públicos', formatNumber(metrics.publicRepos)],
+    ['Estrellas recibidas', formatNumber(metrics.totalStars)],
+  ];
+
+  const startY = 72;
+  const stepY = 25;
+  const rowsSvg = rows
+    .map(([label, value], index) => {
+      const y = startY + index * stepY;
+      return [
+        `  <text x="24" y="${y}" fill="${theme.secondary}" font-family="${SANS_FONT}" font-size="12.5">${escapeXml(label)}</text>`,
+        `  <text x="${CARD_WIDTH - 24}" y="${y}" text-anchor="end" fill="${theme.primary}" font-family="${MONO_FONT}" font-size="13" font-weight="600">${escapeXml(value)}</text>`,
+      ].join('\n');
+    })
+    .join('\n');
+
+  return renderCardShell({
+    title: 'ESTADÍSTICAS DE GITHUB',
+    subtitle: 'Repositorios públicos',
+    ariaLabel: `Estadísticas de GitHub de ${metrics.publicRepos} repositorios públicos`,
+    theme,
+    body: rowsSvg,
+  });
+}
+
+/**
+ * Renders the Top Languages SVG card for a given theme.
+ */
+function renderLanguagesSvg(metrics, themeName) {
+  const theme = THEMES[themeName];
+  const barX = 24;
+  const barY = 66;
+  const barWidth = CARD_WIDTH - 48;
+  const barHeight = 8;
+
+  if (metrics.languages.length === 0) {
+    const emptyBody = [
+      `  <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="4" fill="${theme.track}"/>`,
+      `  <text x="24" y="114" fill="${theme.secondary}" font-family="${SANS_FONT}" font-size="12.5">Sin datos de lenguajes en repositorios públicos.</text>`,
+    ].join('\n');
+
+    return renderCardShell({
+      title: 'LENGUAJES MÁS USADOS',
+      subtitle: 'Repositorios públicos',
+      ariaLabel: 'Lenguajes más usados en repositorios públicos',
+      theme,
+      body: emptyBody,
+    });
+  }
+
+  const clipId = `lang-bar-clip-${themeName}`;
+  const totalTopPercent = metrics.languages.reduce((acc, lang) => acc + lang.percent, 0);
+
+  let cursorX = barX;
+  const segments = metrics.languages
+    .map((lang, index) => {
+      const isLast = index === metrics.languages.length - 1 && totalTopPercent >= 99.9;
+      const width = isLast
+        ? Math.max(0, barX + barWidth - cursorX)
+        : Math.max(2, (lang.percent / 100) * barWidth);
+      const rect = `    <rect x="${cursorX.toFixed(2)}" y="${barY}" width="${width.toFixed(2)}" height="${barHeight}" fill="${theme.ramp[index]}"/>`;
+      cursorX += width;
+      return rect;
+    })
+    .join('\n');
+
+  const colPositions = [
+    { x: 24, valueX: 194 },
+    { x: 222, valueX: CARD_WIDTH - 24 },
+  ];
+  const legendStartY = 104;
+  const legendStepY = 30;
+
+  const legendItems = metrics.languages
+    .map((lang, index) => {
+      const col = colPositions[index % 2];
+      const row = Math.floor(index / 2);
+      const y = legendStartY + row * legendStepY;
+      const displayName =
+        lang.name.length > 15 ? `${lang.name.slice(0, 14)}…` : lang.name;
+
+      return [
+        `  <circle cx="${col.x + 4}" cy="${y - 4}" r="4" fill="${theme.ramp[index]}"/>`,
+        `  <text x="${col.x + 15}" y="${y}" fill="${theme.primary}" font-family="${SANS_FONT}" font-size="12.5">${escapeXml(displayName)}</text>`,
+        `  <text x="${col.valueX}" y="${y}" text-anchor="end" fill="${theme.secondary}" font-family="${MONO_FONT}" font-size="12">${escapeXml(formatPercent(lang.percent))}</text>`,
+      ].join('\n');
+    })
+    .join('\n');
+
+  const body = [
+    `  <defs>`,
+    `    <clipPath id="${clipId}">`,
+    `      <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="4"/>`,
+    `    </clipPath>`,
+    `  </defs>`,
+    `  <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="4" fill="${theme.track}"/>`,
+    `  <g clip-path="url(#${clipId})">`,
+    segments,
+    `  </g>`,
+    legendItems,
+  ].join('\n');
+
+  return renderCardShell({
+    title: 'LENGUAJES MÁS USADOS',
+    subtitle: 'Repositorios públicos',
+    ariaLabel: 'Lenguajes más usados en repositorios públicos',
+    theme,
+    body,
+  });
+}
+
+async function main() {
+  const { fixturePath } = parseArgs(process.argv.slice(2));
+  const username = process.env.GITHUB_USERNAME || 'camilamfrr';
+  const outputDir = process.env.OUTPUT_DIR || 'dist';
+
+  let metrics;
+  if (fixturePath) {
+    metrics = loadFixtureMetrics(fixturePath);
+  } else {
+    const token = process.env.GITHUB_TOKEN;
+    if (!token) {
+      throw new Error('GITHUB_TOKEN environment variable is required.');
+    }
+    metrics = await collectGitHubMetrics(username, token);
+  }
+
+  const outputs = [
+    ['github-stats-light.svg', renderStatsSvg(metrics, 'light')],
+    ['github-stats-dark.svg', renderStatsSvg(metrics, 'dark')],
+    ['top-languages-light.svg', renderLanguagesSvg(metrics, 'light')],
+    ['top-languages-dark.svg', renderLanguagesSvg(metrics, 'dark')],
+  ];
+
+  mkdirSync(outputDir, { recursive: true });
+  for (const [filename, svgContent] of outputs) {
+    writeFileSync(join(outputDir, filename), svgContent, 'utf8');
+  }
+
+  console.log(
+    `Generated ${outputs.length} SVG assets in "${outputDir}" for "${username}" (${metrics.publicRepos} public repos).`
+  );
+}
+
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exit(1);
+});

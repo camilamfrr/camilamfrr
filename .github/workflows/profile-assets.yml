@@ -1,0 +1,87 @@
+name: Generate Profile Assets
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - dev
+
+concurrency:
+  group: profile-assets-output
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  generate-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Generate Snake SVGs (light and dark)
+        uses: Platane/snk/svg-only@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake-light.svg?color_snake=%234A6658&color_dots=%23EEF2F0,%23D3DFD8,%23A3BDB0,%23709482,%234A6658
+            dist/github-snake-dark.svg?color_snake=%238FAEA0&color_dots=%23161B22,%2326362F,%233F5B4E,%23648777,%238FAEA0
+
+      - name: Generate GitHub Stats and Top Languages SVGs
+        env:
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUTPUT_DIR: dist
+        run: node .github/scripts/generate-stats.mjs
+
+      - name: Verify all 6 SVG assets before publishing
+        run: |
+          expected=(
+            "dist/github-snake-light.svg"
+            "dist/github-snake-dark.svg"
+            "dist/github-stats-light.svg"
+            "dist/github-stats-dark.svg"
+            "dist/top-languages-light.svg"
+            "dist/top-languages-dark.svg"
+          )
+
+          for file in "${expected[@]}"; do
+            if [ ! -s "$file" ]; then
+              echo "Missing or empty asset: $file" >&2
+              exit 1
+            fi
+            if ! grep -q "<svg" "$file" || ! grep -q "</svg>" "$file"; then
+              echo "Invalid SVG structure in: $file" >&2
+              exit 1
+            fi
+          done
+
+          svg_count=$(find dist -maxdepth 1 -type f -name "*.svg" | wc -l)
+          if [ "$svg_count" -ne 6 ]; then
+            echo "Expected exactly 6 SVG files in dist/, found $svg_count" >&2
+            exit 1
+          fi
+
+      - name: Publish all profile assets to output branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: output
+          force_orphan: true
+          commit_message: "chore(assets): update profile SVGs"
