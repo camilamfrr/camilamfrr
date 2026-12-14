@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" role="img" aria-label="Playwright">
+  <title>Playwright</title>
+  <rect width="256" height="256" rx="60" fill="#F4F2ED"/>
+  <path d="M52 72 L134 54 L126 138 C122 168 98 184 74 176 C52 168 46 142 48 112 Z" fill="#E2574C"/>
+  <circle cx="76" cy="108" r="8" fill="#FFFFFF"/>
+  <circle cx="106" cy="102" r="8" fill="#FFFFFF"/>
+  <path d="M74 142 Q90 132 106 138" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M124 88 L206 106 L200 156 C194 188 166 206 140 198 C114 190 108 162 114 130 Z" fill="#2EAD33"/>
+  <circle cx="142" cy="132" r="8" fill="#FFFFFF"/>
+  <circle cx="174" cy="138" r="8" fill="#FFFFFF"/>
+  <path d="M138 162 Q156 178 174 166" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+</svg>

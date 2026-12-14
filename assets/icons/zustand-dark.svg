@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" role="img" aria-label="Zustand">
+  <title>Zustand</title>
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <circle cx="72" cy="78" r="24" fill="#9C6B46"/>
+  <circle cx="184" cy="78" r="24" fill="#9C6B46"/>
+  <circle cx="72" cy="78" r="12" fill="#E6CCB2"/>
+  <circle cx="184" cy="78" r="12" fill="#E6CCB2"/>
+  <ellipse cx="128" cy="138" rx="70" ry="62" fill="#9C6B46"/>
+  <ellipse cx="128" cy="154" rx="34" ry="26" fill="#F0DFC8"/>
+  <circle cx="100" cy="122" r="9" fill="#161B22"/>
+  <circle cx="156" cy="122" r="9" fill="#161B22"/>
+  <ellipse cx="128" cy="144" rx="12" ry="8" fill="#161B22"/>
+  <path d="M116 158 Q128 168 140 158" fill="none" stroke="#161B22" stroke-width="5" stroke-linecap="round"/>
+</svg>

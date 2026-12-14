@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" role="img" aria-label="JWT">
+  <title>JWT</title>
+  <rect width="256" height="256" rx="60" fill="#242938"/>
+  <g stroke-width="16" stroke-linecap="round">
+    <line x1="128" y1="44" x2="128" y2="104" stroke="#FFFFFF"/>
+    <line x1="128" y1="152" x2="128" y2="212" stroke="#FFFFFF"/>
+    <line x1="177" y1="60" x2="142" y2="109" stroke="#FB015B"/>
+    <line x1="114" y1="147" x2="79" y2="196" stroke="#FB015B"/>
+    <line x1="208" y1="102" x2="151" y2="121" stroke="#D63AFF"/>
+    <line x1="105" y1="135" x2="48" y2="154" stroke="#D63AFF"/>
+    <line x1="208" y1="154" x2="151" y2="135" stroke="#00B9F1"/>
+    <line x1="105" y1="121" x2="48" y2="102" stroke="#00B9F1"/>
+    <line x1="177" y1="196" x2="142" y2="147" stroke="#00F2E6"/>
+    <line x1="114" y1="109" x2="79" y2="60" stroke="#00F2E6"/>
+  </g>
+</svg>

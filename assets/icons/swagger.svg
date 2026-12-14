@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" role="img" aria-label="Swagger / OpenAPI">
+  <title>Swagger / OpenAPI</title>
+  <rect width="256" height="256" rx="60" fill="#85EA2D"/>
+  <path d="M90 68 C74 68 68 78 68 92 V112 C68 122 60 128 52 128 C60 128 68 134 68 144 V164 C68 178 74 188 90 188" fill="none" stroke="#173647" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M166 68 C182 68 188 78 188 92 V112 C188 122 196 128 204 128 C196 128 188 134 188 144 V164 C188 178 182 188 166 188" fill="none" stroke="#173647" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="98" cy="128" r="10" fill="#173647"/>
+  <circle cx="128" cy="128" r="10" fill="#173647"/>
+  <circle cx="158" cy="128" r="10" fill="#173647"/>
+</svg>

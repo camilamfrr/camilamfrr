@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" role="img" aria-label="BullMQ">
+  <title>BullMQ</title>
+  <rect width="256" height="256" rx="60" fill="#D92B2B"/>
+  <path d="M62 66 C50 96 68 122 92 128 L106 188 H150 L164 128 C188 122 206 96 194 66 C188 92 168 102 146 102 H110 C88 102 68 92 62 66 Z" fill="#FFFFFF"/>
+  <circle cx="110" cy="134" r="8" fill="#D92B2B"/>
+  <circle cx="146" cy="134" r="8" fill="#D92B2B"/>
+  <circle cx="128" cy="176" r="12" fill="none" stroke="#D92B2B" stroke-width="6"/>
+</svg>

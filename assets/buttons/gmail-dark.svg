@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="44" viewBox="0 0 168 44" role="img" aria-label="Gmail">
+  <title>Gmail</title>
+  <rect x="0.5" y="0.5" width="167" height="43" rx="12" fill="#35232F" stroke="#D58AA8" stroke-width="1"/>
+  <g transform="translate(34, 13)">
+    <rect x="0" y="1" width="22" height="16" rx="2.5" fill="#F4DCE6"/>
+    <path d="M1.2 2.4 L11 10.2 L20.8 2.4" fill="none" stroke="#922D60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1.5 15.8 V4.2 L11 11.6 L20.5 4.2 V15.8" fill="none" stroke="#C34F7D" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <text x="68" y="27" fill="#F4DCE6" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">Gmail</text>
+</svg>

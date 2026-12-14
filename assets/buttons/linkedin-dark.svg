@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="44" viewBox="0 0 168 44" role="img" aria-label="LinkedIn">
+  <title>LinkedIn</title>
+  <defs>
+    <linearGradient id="btn-li-dark" x1="0" y1="0" x2="168" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C34F7D"/>
+      <stop offset="100%" stop-color="#922D60"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="167" height="43" rx="12" fill="url(#btn-li-dark)" stroke="#D58AA8" stroke-width="1"/>
+  <g transform="translate(26, 12)">
+    <rect x="0" y="0" width="20" height="20" rx="4" fill="#FFF5F7"/>
+    <circle cx="5.7" cy="5.8" r="1.45" fill="#922D60"/>
+    <rect x="4.5" y="8.4" width="2.4" height="7.4" rx="0.6" fill="#922D60"/>
+    <path d="M9.4 8.4 H11.7 V9.5 C12.2 8.7 13.1 8.2 14.1 8.2 C16.0 8.2 16.9 9.4 16.9 11.4 V15.8 H14.5 V11.9 C14.5 10.8 14.0 10.2 13.1 10.2 C12.2 10.2 11.8 10.8 11.8 11.9 V15.8 H9.4 Z" fill="#922D60"/>
+  </g>
+  <text x="58" y="27" fill="#FFF5F7" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">LinkedIn</text>
+</svg>
