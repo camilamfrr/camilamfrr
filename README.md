@@ -20,13 +20,15 @@ Desarrolladora Full-Stack radicada en Buenos Aires, Argentina, egresada de **Int
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,nextjs,react,tailwind,nestjs,nodejs,prisma,postgres,redis,vitest,jest,docker,githubactions,git,vercel&amp;perline=8&amp;theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,nextjs,react,tailwind,nestjs,nodejs,prisma,postgres,redis,vitest,jest,docker,githubactions,git,vercel&amp;perline=8&amp;theme=light" />
-    <img src="https://skillicons.dev/icons?i=ts,js,nextjs,react,tailwind,nestjs,nodejs,prisma,postgres,redis,vitest,jest,docker,githubactions,git,vercel&amp;perline=8&amp;theme=light" alt="Stack principal: TypeScript, JavaScript, Next.js, React, Tailwind CSS, NestJS, Node.js, Prisma, PostgreSQL, Redis, Vitest, Jest, Docker, GitHub Actions, Git y Vercel" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,html,css,nextjs,react,tailwind,nestjs,nodejs,prisma,postgres,redis,vitest,jest,docker,githubactions,git,pnpm,vercel&amp;perline=10&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,html,css,nextjs,react,tailwind,nestjs,nodejs,prisma,postgres,redis,vitest,jest,docker,githubactions,git,pnpm,vercel&amp;perline=10&amp;theme=light" />
+    <img src="https://skillicons.dev/icons?i=ts,js,html,css,nextjs,react,tailwind,nestjs,nodejs,prisma,postgres,redis,vitest,jest,docker,githubactions,git,pnpm,vercel&amp;perline=10&amp;theme=light" alt="Stack principal: TypeScript, JavaScript, HTML5, CSS3, Next.js, React, Tailwind CSS, NestJS, Node.js, Prisma, PostgreSQL, Redis, Vitest, Jest, Docker, GitHub Actions, Git, pnpm y Vercel" />
   </picture>
 </p>
 
-**Testing, DevOps y deploy complementarios:** `Playwright` · `pnpm` · `Render`
+- **Lenguajes y frontend:** `SQL` · `Zustand` · `Phaser 3`
+- **Backend, datos e IA:** `Swagger / OpenAPI` · `JWT` · `pgvector` · `BullMQ` · `Google Gemini`
+- **Testing y deploy:** `Playwright` · `Render`
 
 ---
 
