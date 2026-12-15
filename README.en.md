@@ -24,6 +24,24 @@
   <a href="https://github.com/camilamfrr"><strong>GitHub</strong></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/camilamfrr/camilamfrr/blob/dev/EN_ferro_camila_cv.pdf">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/buttons/cv-en-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/buttons/cv-en-light.svg" />
+      <img src="assets/buttons/cv-en-light.svg" alt="View CV in English (PDF)" width="184" height="44" />
+    </picture>
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/camilamfrr/camilamfrr/blob/dev/ferro_camila_cv.pdf">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/buttons/cv-es-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/buttons/cv-es-light.svg" />
+      <img src="assets/buttons/cv-es-light.svg" alt="View CV in Spanish (PDF)" width="184" height="44" />
+    </picture>
+  </a>
+</p>
+
 <br />
 
 > **About me** — Full-Stack Developer based in Buenos Aires, Argentina, graduate of **IntegrarTEC 2026**. I specialize in building robust REST APIs, modern web applications with TypeScript, and AI-powered solutions (`RAG`), with a strong focus on security (`JWT`/`RBAC`), clean architecture, web accessibility, automated testing, and Dockerized environments.
@@ -392,6 +410,24 @@ Top-down 2D pixel-art game built for Hackathon 2026 (*La Feria de Soluciones Imp
       <source media="(prefers-color-scheme: dark)" srcset="assets/buttons/github-dark.svg" />
       <source media="(prefers-color-scheme: light)" srcset="assets/buttons/github-light.svg" />
       <img src="assets/buttons/github-light.svg" alt="View profile on GitHub" width="168" height="44" />
+    </picture>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/camilamfrr/camilamfrr/blob/dev/EN_ferro_camila_cv.pdf">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/buttons/cv-en-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/buttons/cv-en-light.svg" />
+      <img src="assets/buttons/cv-en-light.svg" alt="View CV in English (PDF)" width="184" height="44" />
+    </picture>
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/camilamfrr/camilamfrr/blob/dev/ferro_camila_cv.pdf">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/buttons/cv-es-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/buttons/cv-es-light.svg" />
+      <img src="assets/buttons/cv-es-light.svg" alt="View CV in Spanish (PDF)" width="184" height="44" />
     </picture>
   </a>
 </p>

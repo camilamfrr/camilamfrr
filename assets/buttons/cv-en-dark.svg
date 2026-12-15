@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="44" viewBox="0 0 184 44" role="img" aria-label="CV in English">
+  <title>CV in English</title>
+  <defs>
+    <linearGradient id="btn-cv-en-dark" x1="0" y1="0" x2="184" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E26D9A"/>
+      <stop offset="48%" stop-color="#C34F7D"/>
+      <stop offset="100%" stop-color="#922D60"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="183" height="43" rx="12" fill="url(#btn-cv-en-dark)" stroke="#D58AA8" stroke-width="1"/>
+  <g transform="translate(24, 12)">
+    <path d="M4 1.5 H11.5 L16.5 6.5 V17.5 C16.5 18.3 15.8 19 15 19 H4 C3.2 19 2.5 18.3 2.5 17.5 V3 C2.5 2.2 3.2 1.5 4 1.5 Z" fill="#FFF5F7"/>
+    <path d="M11.5 1.5 L16.5 6.5 H12.5 C11.95 6.5 11.5 6.05 11.5 5.5 Z" fill="#D58AA8"/>
+    <line x1="5.5" y1="10" x2="13.5" y2="10" stroke="#922D60" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="5.5" y1="13" x2="13.5" y2="13" stroke="#C34F7D" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="5.5" y1="16" x2="10.5" y2="16" stroke="#C34F7D" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <text x="52" y="27" fill="#FFF5F7" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">CV · English</text>
+</svg>
