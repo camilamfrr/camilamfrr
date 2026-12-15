@@ -1,3 +1,5 @@
+<p align="right"><strong>Español</strong> · <a href="https://github.com/camilamfrr/camilamfrr/blob/dev/README.en.md">English</a></p>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />

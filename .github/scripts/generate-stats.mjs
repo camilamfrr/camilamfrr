@@ -32,6 +32,41 @@ const THEMES = {
   },
 };
 
+const LOCALES = {
+  es: {
+    numberLocale: 'es-AR',
+    statsTitle: 'ESTADÍSTICAS DE GITHUB',
+    languagesTitle: 'LENGUAJES MÁS USADOS',
+    subtitle: 'Repositorios públicos',
+    statsAria: (count) => `Estadísticas de GitHub de ${count} repositorios públicos`,
+    languagesAria: 'Lenguajes más usados en repositorios públicos',
+    emptyLanguages: 'Sin datos de lenguajes en repositorios públicos.',
+    labels: {
+      contributions: 'Contribuciones (12m)',
+      commits: 'Commits (12m)',
+      pullRequests: 'Pull Requests',
+      publicRepos: 'Repositorios públicos',
+      totalStars: 'Estrellas recibidas',
+    },
+  },
+  en: {
+    numberLocale: 'en-US',
+    statsTitle: 'GITHUB STATS',
+    languagesTitle: 'TOP LANGUAGES',
+    subtitle: 'Public repositories',
+    statsAria: (count) => `GitHub statistics across ${count} public repositories`,
+    languagesAria: 'Top languages across public repositories',
+    emptyLanguages: 'No language data found in public repositories.',
+    labels: {
+      contributions: 'Contributions (12m)',
+      commits: 'Commits (12m)',
+      pullRequests: 'Pull Requests',
+      publicRepos: 'Public repositories',
+      totalStars: 'Stars earned',
+    },
+  },
+};
+
 const SANS_FONT =
   "ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 const MONO_FONT =
@@ -120,14 +155,14 @@ function escapeXml(value) {
 }
 
 /**
- * Formats integer metrics cleanly for Spanish editorial display.
+ * Formats integer metrics cleanly for the selected locale.
  */
-function formatNumber(value) {
-  return new Intl.NumberFormat('es-AR').format(Number(value) || 0);
+function formatNumber(value, numberLocale = 'es-AR') {
+  return new Intl.NumberFormat(numberLocale).format(Number(value) || 0);
 }
 
 /**
- * Formats a percentage share cleanly without unnecessary trailing zeros.
+ * Formats a percentage share with one decimal place for tabular alignment.
  */
 function formatPercent(value) {
   const rounded = Math.round(value * 10) / 10;
@@ -327,16 +362,17 @@ function renderCardShell({ title, subtitle, ariaLabel, theme, idSuffix, body }) 
 }
 
 /**
- * Renders the GitHub general statistics SVG card for a given theme.
+ * Renders the GitHub general statistics SVG card for a given theme and locale.
  */
-function renderStatsSvg(metrics, themeName) {
+function renderStatsSvg(metrics, themeName, localeName = 'es') {
   const theme = THEMES[themeName];
+  const locale = LOCALES[localeName];
   const rows = [
-    ['Contribuciones (12m)', formatNumber(metrics.contributionsLastYear)],
-    ['Commits (12m)', formatNumber(metrics.commitsLastYear)],
-    ['Pull Requests', formatNumber(metrics.pullRequests)],
-    ['Repositorios públicos', formatNumber(metrics.publicRepos)],
-    ['Estrellas recibidas', formatNumber(metrics.totalStars)],
+    [locale.labels.contributions, formatNumber(metrics.contributionsLastYear, locale.numberLocale)],
+    [locale.labels.commits, formatNumber(metrics.commitsLastYear, locale.numberLocale)],
+    [locale.labels.pullRequests, formatNumber(metrics.pullRequests, locale.numberLocale)],
+    [locale.labels.publicRepos, formatNumber(metrics.publicRepos, locale.numberLocale)],
+    [locale.labels.totalStars, formatNumber(metrics.totalStars, locale.numberLocale)],
   ];
 
   const startY = 72;
@@ -352,20 +388,21 @@ function renderStatsSvg(metrics, themeName) {
     .join('\n');
 
   return renderCardShell({
-    title: 'ESTADÍSTICAS DE GITHUB',
-    subtitle: 'Repositorios públicos',
-    ariaLabel: `Estadísticas de GitHub de ${metrics.publicRepos} repositorios públicos`,
+    title: locale.statsTitle,
+    subtitle: locale.subtitle,
+    ariaLabel: locale.statsAria(metrics.publicRepos),
     theme,
-    idSuffix: `stats-${themeName}`,
+    idSuffix: `stats-${localeName}-${themeName}`,
     body: rowsSvg,
   });
 }
 
 /**
- * Renders the Top Languages SVG card for a given theme.
+ * Renders the Top Languages SVG card for a given theme and locale.
  */
-function renderLanguagesSvg(metrics, themeName) {
+function renderLanguagesSvg(metrics, themeName, localeName = 'es') {
   const theme = THEMES[themeName];
+  const locale = LOCALES[localeName];
   const barX = 24;
   const barY = 66;
   const barWidth = CARD_WIDTH - 48;
@@ -374,20 +411,20 @@ function renderLanguagesSvg(metrics, themeName) {
   if (metrics.languages.length === 0) {
     const emptyBody = [
       `  <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="4" fill="${theme.track}"/>`,
-      `  <text x="24" y="114" fill="${theme.secondary}" font-family="${SANS_FONT}" font-size="12.5">Sin datos de lenguajes en repositorios públicos.</text>`,
+      `  <text x="24" y="114" fill="${theme.secondary}" font-family="${SANS_FONT}" font-size="12.5">${escapeXml(locale.emptyLanguages)}</text>`,
     ].join('\n');
 
     return renderCardShell({
-      title: 'LENGUAJES MÁS USADOS',
-      subtitle: 'Repositorios públicos',
-      ariaLabel: 'Lenguajes más usados en repositorios públicos',
+      title: locale.languagesTitle,
+      subtitle: locale.subtitle,
+      ariaLabel: locale.languagesAria,
       theme,
-      idSuffix: `langs-empty-${themeName}`,
+      idSuffix: `langs-empty-${localeName}-${themeName}`,
       body: emptyBody,
     });
   }
 
-  const clipId = `lang-bar-clip-${themeName}`;
+  const clipId = `lang-bar-clip-${localeName}-${themeName}`;
   const totalTopPercent = metrics.languages.reduce((acc, lang) => acc + lang.percent, 0);
 
   let cursorX = barX;
@@ -440,11 +477,11 @@ function renderLanguagesSvg(metrics, themeName) {
   ].join('\n');
 
   return renderCardShell({
-    title: 'LENGUAJES MÁS USADOS',
-    subtitle: 'Repositorios públicos',
-    ariaLabel: 'Lenguajes más usados en repositorios públicos',
+    title: locale.languagesTitle,
+    subtitle: locale.subtitle,
+    ariaLabel: locale.languagesAria,
     theme,
-    idSuffix: `langs-${themeName}`,
+    idSuffix: `langs-${localeName}-${themeName}`,
     body,
   });
 }
@@ -466,10 +503,14 @@ async function main() {
   }
 
   const outputs = [
-    ['github-stats-light.svg', renderStatsSvg(metrics, 'light')],
-    ['github-stats-dark.svg', renderStatsSvg(metrics, 'dark')],
-    ['top-languages-light.svg', renderLanguagesSvg(metrics, 'light')],
-    ['top-languages-dark.svg', renderLanguagesSvg(metrics, 'dark')],
+    ['github-stats-light.svg', renderStatsSvg(metrics, 'light', 'es')],
+    ['github-stats-dark.svg', renderStatsSvg(metrics, 'dark', 'es')],
+    ['top-languages-light.svg', renderLanguagesSvg(metrics, 'light', 'es')],
+    ['top-languages-dark.svg', renderLanguagesSvg(metrics, 'dark', 'es')],
+    ['github-stats-en-light.svg', renderStatsSvg(metrics, 'light', 'en')],
+    ['github-stats-en-dark.svg', renderStatsSvg(metrics, 'dark', 'en')],
+    ['top-languages-en-light.svg', renderLanguagesSvg(metrics, 'light', 'en')],
+    ['top-languages-en-dark.svg', renderLanguagesSvg(metrics, 'dark', 'en')],
   ];
 
   mkdirSync(outputDir, { recursive: true });

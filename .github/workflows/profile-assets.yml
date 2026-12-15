@@ -49,7 +49,7 @@ jobs:
           OUTPUT_DIR: dist
         run: node .github/scripts/generate-stats.mjs
 
-      - name: Verify all 6 SVG assets before publishing
+      - name: Verify all 10 SVG assets before publishing
         run: |
           expected=(
             "dist/github-snake-light.svg"
@@ -58,6 +58,10 @@ jobs:
             "dist/github-stats-dark.svg"
             "dist/top-languages-light.svg"
             "dist/top-languages-dark.svg"
+            "dist/github-stats-en-light.svg"
+            "dist/github-stats-en-dark.svg"
+            "dist/top-languages-en-light.svg"
+            "dist/top-languages-en-dark.svg"
           )
 
           for file in "${expected[@]}"; do
@@ -72,8 +76,8 @@ jobs:
           done
 
           svg_count=$(find dist -maxdepth 1 -type f -name "*.svg" | wc -l)
-          if [ "$svg_count" -ne 6 ]; then
-            echo "Expected exactly 6 SVG files in dist/, found $svg_count" >&2
+          if [ "$svg_count" -ne 10 ]; then
+            echo "Expected exactly 10 SVG files in dist/, found $svg_count" >&2
             exit 1
           fi
 
